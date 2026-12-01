@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneMouse: 마우스 하나로 여러 컴퓨터를</title>
+<meta name="description" content="같은 네트워크의 Windows·Mac·Linux 컴퓨터를 하나의 마우스와 키보드로 조작하는 데스크톱 앱. 화면 끝으로 커서를 밀면 옆 컴퓨터로 넘어갑니다.">
+<meta property="og:title" content="OneMouse">
+<meta property="og:description" content="마우스와 키보드 하나로 Windows·Mac·Linux를 넘나드세요.">
+<meta property="og:url" content="https://onemouse.dev/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='9' y='3' width='14' height='26' rx='7' fill='%234f7cff'/><line x1='16' y1='7' x2='16' y2='13' stroke='white' stroke-width='2.5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #0b0d12; --bg2: #11141b; --card: #161a23; --line: #262b38;
+    --text: #e8ebf2; --muted: #9aa3b5; --accent: #4f7cff; --accent2: #7ef0c8;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f7f8fb; --bg2: #eef1f6; --card: #ffffff; --line: #dfe3ec; --text: #141822; --muted: #5a6376; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 18px; text-decoration: none; }
+  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav a:not(:last-child) { display: none; } }
+
+  .hero { padding: 88px 0 56px; text-align: center; }
+  .badge { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.03em; font-weight: 800; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px;
+    font-weight: 700; text-decoration: none; font-size: 16px; border: 1px solid var(--line); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.1); }
+  .btn:not(.primary):hover { background: var(--card); }
+  .note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  .demo { margin: 56px auto 0; max-width: 900px; }
+  .demo svg { width: 100%; height: auto; display: block; }
+  .screen { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+  .screen-in { fill: var(--bg2); }
+  .label { fill: var(--muted); font-size: 15px; font-weight: 600; text-anchor: middle; }
+  .stand { fill: var(--line); }
+  .cursor { fill: var(--text); stroke: var(--bg); stroke-width: 1.5; animation: travel 7s ease-in-out infinite; }
+  @keyframes travel {
+    0%, 8% { transform: translate(150px, 110px); }
+    30%, 38% { transform: translate(450px, 90px); }
+    60%, 68% { transform: translate(750px, 120px); }
+    90%, 100% { transform: translate(150px, 110px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; transform: translate(450px, 90px); } }
+
+  section { padding: 72px 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.02em; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 40px; font-size: 17px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .card h3 { margin: 12px 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  .ico svg { width: 22px; height: 22px; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: #fff; font-weight: 800; }
+  ol.steps b { display: block; margin-bottom: 2px; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+  kbd { font-family: inherit; font-size: 0.9em; padding: 2px 7px; border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 6px; background: var(--card); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; font-size: 15px; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  .ok { color: var(--accent2); font-weight: 700; }
+  .wip { color: #f5b942; font-weight: 700; }
+  .no { color: #ff7a7a; font-weight: 700; }
+  @media (prefers-color-scheme: light) { .ok { color: #0f9b6c; } .wip { color: #b97a00; } .no { color: #d43c3c; } }
+  .table-wrap { overflow-x: auto; }
+
+  .keys { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 18px; }
+  .keys div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .keys span { color: var(--muted); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="22" height="28" viewBox="0 0 22 32" aria-hidden="true"><rect x="2" y="2" width="18" height="28" rx="9" fill="#4f7cff"/><line x1="11" y1="7" x2="11" y2="13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      OneMouse
+    </a>
+    <nav>
+      <a href="#features">기능</a>
+      <a href="#how">사용법</a>
+      <a href="#platforms">지원 환경</a>
+      <a href="#download">다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="badge">Windows · macOS · Linux · 로컬 네트워크 전용</span>
+    <h1>마우스 하나로<br><em>모든 컴퓨터를</em> 넘나드세요</h1>
+    <p class="lead">같은 네트워크에 있는 여러 컴퓨터를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 컴퓨터로 입력이 그대로 넘어갑니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        Windows용 다운로드
+      </a>
+      <a class="btn" href="#how">사용법 보기</a>
+    </div>
+    <p class="note">v0.1.1 · Windows 64비트 · 무설치(ZIP)</p>
+
+    <div class="demo" aria-label="커서가 세 대의 컴퓨터 화면을 차례로 넘나드는 그림">
+      <svg viewBox="0 0 900 260" role="img">
+        <g>
+          <rect class="screen" x="20" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="34" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="130" y="192" width="40" height="22"/><rect class="stand" x="105" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="150" y="248">Windows · 주 컴퓨터</text>
+        </g>
+        <g>
+          <rect class="screen" x="320" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="334" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="430" y="192" width="40" height="22"/><rect class="stand" x="405" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="450" y="248">macOS · (1, 0)</text>
+        </g>
+        <g>
+          <rect class="screen" x="620" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="634" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="730" y="192" width="40" height="22"/><rect class="stand" x="705" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="750" y="248">Linux · (2, 0)</text>
+        </g>
+        <path class="cursor" d="M0 0 L0 22 L6 16 L10 26 L14 24 L10 14 L18 14 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2>책상 위 컴퓨터를 한 대처럼</h2>
+      <p class="sub">KVM 스위치나 별도 계정 없이, 같은 Wi-Fi나 유선 LAN만 있으면 됩니다.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="8" height="12" rx="1.5"/><rect x="14" y="4" width="8" height="12" rx="1.5"/><path d="M8 10h8M13 7l3 3-3 3"/></svg></div>
+          <h3>화면 끝으로 넘어가기</h3>
+          <p>커서를 화면 가장자리로 밀면 배치해 둔 옆 컴퓨터로 마우스와 키보드 입력이 이동합니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/></svg></div>
+          <h3>끌어서 놓는 화면 배치</h3>
+          <p>‘책상 위 화면 배치’ 그림에서 기기를 끌어 놓으면 바로 적용됩니다. 여러 대를 가로·세로로 이어 붙일 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+          <h3>복사해서 다른 컴퓨터에 붙여넣기</h3>
+          <p>한쪽에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 파일을 복사하고 커서를 넘겨 <kbd>Ctrl</kbd>+<kbd>V</kbd>하면 그 파일이 붙습니다(합계 100MB까지).</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></svg></div>
+          <h3>큰 파일과 폴더 전송</h3>
+          <p>창에 끌어다 놓거나 화면 끝의 띠에 놓으면 상대 컴퓨터로 보냅니다. 진행률·속도·남은 시간을 보여 주고 언제든 취소할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>허용한 기기만 연결</h3>
+          <p>한 번 쓰면 폐기되는 연결 코드나 6자리 숫자 확인으로 짝을 맺고, 주 컴퓨터에서 직접 허용해야 연결됩니다. 재접속 자격은 OS 자격 저장소에 보관합니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+          <h3>Windows 키보드로 Mac 쓰기</h3>
+          <p>왼쪽 Ctrl·Alt는 Command로, 한/영 키는 Mac의 입력 소스 전환으로 바꿔 보냅니다. 익숙한 단축키를 그대로 쓰세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>두 대 연결, 1분이면 끝</h2>
+      <p class="sub">두 컴퓨터를 같은 네트워크에 연결하고 양쪽에서 OneMouse를 실행하세요.</p>
+      <ol class="steps">
+        <li><div><b>주 컴퓨터에서 공유 시작</b><span>마우스와 키보드가 연결된 컴퓨터에서 이름을 입력하고 <b style="display:inline">주 컴퓨터 · 입력 보내기 → 공유 시작</b>을 누릅니다.</span></div></li>
+        <li><div><b>수신 컴퓨터에서 찾기</b><span><b style="display:inline">수신 컴퓨터 · 입력 받기</b>를 고르고 ‘주변에서 주 컴퓨터 찾기’로 선택합니다. 찾지 못하는 네트워크라면 연결 코드를 복사해 붙여 넣어도 됩니다.</span></div></li>
+        <li><div><b>숫자 확인 후 허용</b><span>두 화면에 같은 6자리 숫자가 보이면 수신 컴퓨터에서 확인하고 주 컴퓨터에서 허용합니다. 한 번 연결한 기기는 다음부터 목록에서 바로 고를 수 있습니다.</span></div></li>
+        <li><div><b>화면 배치하고 넘어가기</b><span>배치 그림에서 수신 기기를 원하는 쪽에 끌어 놓은 뒤, 그 방향 화면 끝으로 커서를 밀어 보세요.</span></div></li>
+      </ol>
+      <div class="keys">
+        <div><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd><br><span>어디에 있든 주 컴퓨터로 긴급 복귀합니다.</span></div>
+        <div><b>화면 확인</b><br><span>각 모니터에 번호를 3초 동안 띄워 어느 화면인지 알려 줍니다.</span></div>
+        <div><b>트레이로 최소화</b><br><span>창을 닫지 않고 공유를 유지한 채 숨깁니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms" class="alt">
+    <div class="wrap">
+      <h2>지원 환경</h2>
+      <p class="sub">검증한 범위를 그대로 공개합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>환경</th><th>역할</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td>Windows 10 1809 이상 (64비트)</td><td>주 · 수신</td><td><span class="ok">지원</span> · Windows 11에서 기동·자동 검사 완료</td></tr>
+            <tr><td>macOS 12 이상 (Intel / Apple Silicon)</td><td>주 · 수신</td><td><span class="wip">미리보기</span> · 실제 Mac 양방향 조작 검증 진행 중, 소스로 실행</td></tr>
+            <tr><td>Linux (X11)</td><td>주 · 수신</td><td><span class="wip">미리보기</span> · 격리 환경에서 캡처·입력·긴급 복귀 확인, 소스로 실행</td></tr>
+            <tr><td>Linux (Wayland)</td><td>–</td><td><span class="no">미지원</span> · 감지되면 시작을 막습니다</td></tr>
+            <tr><td>Android</td><td>파일 주고받기</td><td><span class="ok">지원</span> · 앱 설치 없이 기기의 다운로드/OneMouse 폴더로 주고받기</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="text-align:left">Windows 로그인·잠금·UAC 화면과 관리자 권한 앱은 조작할 수 없습니다. Mac은 시스템 설정의 ‘손쉬운 사용’과 ‘입력 모니터링’ 권한이 필요합니다.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap" style="text-align:center">
+      <h2>지금 받아 보세요</h2>
+      <p class="sub">ZIP을 풀고 폴더 전체를 유지한 채 <b>OneMouse.exe</b>를 실행하면 됩니다. Python이 포함되어 있어 따로 설치할 것이 없습니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+          Windows용 다운로드 (ZIP)
+        </a>
+      </div>
+      <p class="note">현재 배포본은 코드 서명이 되어 있지 않아 Windows SmartScreen 경고가 나타날 수 있습니다. ‘추가 정보 → 실행’을 눌러 진행하세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 OneMouse</span>
+    <span>같은 네트워크 안의 기기끼리 직접 연결합니다.</span>
+  </div>
+</footer>
+
+</body>
+</html>

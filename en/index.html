@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneMouse: One mouse for all your computers</title>
+<meta name="description" content="Control Windows, Mac and Linux computers and Android devices on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device.">
+<link rel="canonical" href="https://onemouse.dev/en/">
+<link rel="alternate" hreflang="ko" href="https://onemouse.dev/">
+<link rel="alternate" hreflang="en" href="https://onemouse.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://onemouse.dev/en/">
+<meta property="og:title" content="OneMouse">
+<meta property="og:description" content="One mouse and keyboard across Windows, Mac, Linux and Android.">
+<meta property="og:url" content="https://onemouse.dev/en/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://onemouse.dev/icon.png">
+<meta name="theme-color" content="#d9361b">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script>
+  // First visit only: send non-Korean browsers on "/" to English. An explicit language choice is remembered.
+  (function () {
+    try {
+      var saved = localStorage.getItem("om-lang");
+      var here = "en";
+      if (saved && saved !== here) { location.replace(saved === "en" ? "/en/" : "/"); return; }
+      if (!saved && here === "ko" && !/^ko\b/i.test(navigator.language || "")) location.replace("/en/");
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/en/"><img src="/icon.png" width="30" height="30" alt="" style="border-radius:7px">OneMouse</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#download">Download</a>
+      <a class="lang" href="/" hreflang="ko" onclick="try{localStorage.setItem('om-lang','ko')}catch(e){}">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="badge">Windows · macOS · Linux · Android · Local network only</span>
+    <h1>One mouse.<br><em>Every computer</em> on your desk.</h1>
+    <p class="lead">Control several computers on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the computer next to it.</p>
+    <div class="cta">
+      <a class="btn primary" id="dl-win" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-windows-x64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Windows</a>
+      <a class="btn" id="dl-mac" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Mac</a>
+      <a class="btn" href="#how">How it works</a>
+    </div>
+    <p class="note">Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android APK coming soon</p>
+
+    <div class="demo" aria-label="A cursor moving across three computer screens in turn">
+      <svg viewBox="0 0 900 260" role="img">
+        <g>
+          <rect class="screen" x="20" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="34" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="130" y="192" width="40" height="22"/><rect class="stand" x="105" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="150" y="248">Windows · Main</text>
+        </g>
+        <g>
+          <rect class="screen" x="320" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="334" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="430" y="192" width="40" height="22"/><rect class="stand" x="405" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="450" y="248">macOS · (1, 0)</text>
+        </g>
+        <g>
+          <rect class="screen" x="620" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="634" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="730" y="192" width="40" height="22"/><rect class="stand" x="705" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="750" y="248">Linux · (2, 0)</text>
+        </g>
+        <path class="cursor" d="M0 0 L0 22 L6 16 L10 26 L14 24 L10 14 L18 14 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2>All your computers, working as one</h2>
+      <p class="sub">No KVM switch and no account. All you need is the same Wi-Fi or wired LAN.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="8" height="12" rx="1.5"/><rect x="14" y="4" width="8" height="12" rx="1.5"/><path d="M8 10h8M13 7l3 3-3 3"/></svg></div>
+          <h3>Cross screen edges</h3>
+          <p>Push the cursor to the edge of the screen and your mouse and keyboard move to the neighbouring computer you placed there.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/></svg></div>
+          <h3>Drag-and-drop layout</h3>
+          <p>Drag devices around the desk layout map and the change applies instantly. Chain several computers horizontally or vertically.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+          <h3>Copy here, paste there</h3>
+          <p>Copy a file with <kbd>Ctrl</kbd>+<kbd>C</kbd>, move the cursor over and press <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste it on the other computer (up to 100 MB in total).</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></svg></div>
+          <h3>Send large files and folders</h3>
+          <p>Drop files on the window or on the strip at the screen edge to send them. A progress bar shows speed and time left, and you can cancel at any time.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Only devices you approve</h3>
+          <p>Pair with a single-use connection code or a 6-digit confirmation, then approve on the main computer. Reconnect credentials live in the OS credential store.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+          <h3>Use a Mac from a Windows keyboard</h3>
+          <p>Left Ctrl and Alt become Command, and the Korean/English key switches the Mac's input source. Keep using the shortcuts you know.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Connect two computers in a minute</h2>
+      <p class="sub">Put both computers on the same network and run OneMouse on each.</p>
+      <ol class="steps">
+        <li><div><b>Start sharing on the main computer</b><span>On the computer with the mouse and keyboard, enter a name and choose <b>Main computer · Send input → Start sharing</b>.</span></div></li>
+        <li><div><b>Find it from the receiver</b><span>Choose <b>Receiver · Receive input</b> and pick the main computer under ‘Find nearby main computers’. If discovery doesn't work on your network, copy and paste a connection code instead.</span></div></li>
+        <li><div><b>Confirm the code and approve</b><span>When both screens show the same 6-digit number, confirm on the receiver and approve on the main computer. Paired devices reconnect straight from the list next time.</span></div></li>
+        <li><div><b>Arrange screens and move across</b><span>Drag the receiver to the side you want on the layout map, then push the cursor off that edge of the screen.</span></div></li>
+      </ol>
+      <div class="keys">
+        <div><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd><br><span>Jump back to the main computer from anywhere.</span></div>
+        <div><b>Identify screens</b><br><span>Shows a number on every monitor for 3 seconds so you can tell them apart.</span></div>
+        <div><b>Minimize to tray</b><br><span>Hide the window while sharing keeps running.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms" class="alt">
+    <div class="wrap">
+      <h2>Platforms</h2>
+      <p class="sub">Exactly what we have verified, nothing more.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Role</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Windows 10 1809 or later (64-bit)</td><td>Main · Receiver</td><td><span class="ok">Supported</span> · Launch and automated checks done on Windows 11</td></tr>
+            <tr><td>macOS 12 or later (Apple Silicon)</td><td>Main · Receiver</td><td><span class="ok">Supported</span> · Developer ID signed and notarized by Apple. Intel Macs: run from source</td></tr>
+            <tr><td>Linux (X11)</td><td>Main · Receiver</td><td><span class="wip">Preview</span> · Capture, injection and emergency return checked in an isolated session; run from source</td></tr>
+            <tr><td>Linux (Wayland)</td><td>–</td><td><span class="no">Not supported</span> · Startup is blocked when detected</td></tr>
+            <tr><td>Android</td><td>Receiver · File transfer</td><td><span class="ok">Supported</span> · Requires the OneMouse Android app (APK)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="text-align:left">Windows sign-in, lock and UAC screens and apps running as administrator cannot be controlled. On a Mac, allow Accessibility and Input Monitoring in System Settings.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap" style="text-align:center">
+      <h2>Get OneMouse</h2>
+      <p class="sub">No installer. Unzip and run. Nothing else to install, not even Python.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-windows-x64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Windows (ZIP)</a>
+        <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> macOS · Apple Silicon (ZIP)</a>
+        <span class="btn disabled" aria-disabled="true">Android (APK) · Coming soon</span>
+      </div>
+      <div style="max-width:720px;margin:24px auto 0;text-align:left">
+        <p class="note"><b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’.</p>
+        <p class="note"><b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.</p>
+        <p class="note"><b>Android:</b> Install the APK and connect it to the main computer as a receiver to control it with your PC's mouse and keyboard and exchange files.</p>
+        <p class="note"><a href="https://github.com/ChoiGyber/onemouse.dev/releases">All versions and SHA-256 checksums</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 OneMouse</span>
+    <span>Devices connect directly to each other on your local network.</span>
+  </div>
+</footer>
+
+<script>
+  // Highlight the download button for the visitor's OS.
+  if (/Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent)) {
+    document.getElementById("dl-mac").classList.add("primary");
+    document.getElementById("dl-win").classList.remove("primary");
+  }
+</script>
+</body>
+</html>

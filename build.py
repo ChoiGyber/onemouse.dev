@@ -1,0 +1,303 @@
+"""Generate index.html (ko) and en/index.html from one template. Run: python build.py"""
+from pathlib import Path
+
+REL = "https://github.com/ChoiGyber/onemouse.dev/releases"
+WIN = f"{REL}/latest/download/OneMouse-windows-x64.zip"
+MAC = f"{REL}/latest/download/OneMouse-macos-arm64.zip"
+DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>'
+
+ICONS = {
+    "edge": '<rect x="2" y="4" width="8" height="12" rx="1.5"/><rect x="14" y="4" width="8" height="12" rx="1.5"/><path d="M8 10h8M13 7l3 3-3 3"/>',
+    "layout": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4"/>',
+    "copy": '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    "folder": '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/>',
+    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    "kbd": '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+}
+
+KO = dict(
+    lang="ko", path="/", other_path="/en/", other_label="English",
+    title="OneMouse: 마우스 하나로 여러 컴퓨터를",
+    desc="같은 네트워크의 Windows·Mac·Linux 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작하는 앱. 화면 끝으로 커서를 밀면 옆 기기로 넘어갑니다.",
+    og_desc="마우스와 키보드 하나로 Windows·Mac·Linux·Android를 넘나드세요.",
+    nav=("기능", "사용법", "지원 환경", "다운로드"),
+    badge="Windows · macOS · Linux · Android · 로컬 네트워크 전용",
+    h1='마우스 하나로<br><em>모든 컴퓨터를</em> 넘나드세요',
+    lead="같은 네트워크에 있는 여러 컴퓨터를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 컴퓨터로 입력이 그대로 넘어갑니다.",
+    win_btn="Windows용 다운로드", mac_btn="Mac용 다운로드", how_btn="사용법 보기",
+    hero_note="Windows 0.1.2 (64비트) · macOS 0.1.0 (Apple Silicon) · Android APK 곧 제공",
+    demo_aria="커서가 세 대의 컴퓨터 화면을 차례로 넘나드는 그림",
+    demo_labels=("Windows · 주 컴퓨터", "macOS · (1, 0)", "Linux · (2, 0)"),
+    feat_h="책상 위 컴퓨터를 한 대처럼",
+    feat_sub="KVM 스위치나 별도 계정 없이, 같은 Wi-Fi나 유선 LAN만 있으면 됩니다.",
+    features=[
+        ("edge", "화면 끝으로 넘어가기", "커서를 화면 가장자리로 밀면 배치해 둔 옆 컴퓨터로 마우스와 키보드 입력이 이동합니다."),
+        ("layout", "끌어서 놓는 화면 배치", "‘책상 위 화면 배치’ 그림에서 기기를 끌어 놓으면 바로 적용됩니다. 여러 대를 가로·세로로 이어 붙일 수 있습니다."),
+        ("copy", "복사해서 다른 컴퓨터에 붙여넣기", "한쪽에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 파일을 복사하고 커서를 넘겨 <kbd>Ctrl</kbd>+<kbd>V</kbd>하면 그 파일이 붙습니다(합계 100MB까지)."),
+        ("folder", "큰 파일과 폴더 전송", "창에 끌어다 놓거나 화면 끝의 띠에 놓으면 상대 컴퓨터로 보냅니다. 진행률·속도·남은 시간을 보여 주고 언제든 취소할 수 있습니다."),
+        ("lock", "허용한 기기만 연결", "한 번 쓰면 폐기되는 연결 코드나 6자리 숫자 확인으로 짝을 맺고, 주 컴퓨터에서 직접 허용해야 연결됩니다. 재접속 자격은 OS 자격 저장소에 보관합니다."),
+        ("kbd", "Windows 키보드로 Mac 쓰기", "왼쪽 Ctrl·Alt는 Command로, 한/영 키는 Mac의 입력 소스 전환으로 바꿔 보냅니다. 익숙한 단축키를 그대로 쓰세요."),
+    ],
+    how_h="두 대 연결, 1분이면 끝",
+    how_sub="두 컴퓨터를 같은 네트워크에 연결하고 양쪽에서 OneMouse를 실행하세요.",
+    steps=[
+        ("주 컴퓨터에서 공유 시작", "마우스와 키보드가 연결된 컴퓨터에서 이름을 입력하고 <b>주 컴퓨터 · 입력 보내기 → 공유 시작</b>을 누릅니다."),
+        ("수신 컴퓨터에서 찾기", "<b>수신 컴퓨터 · 입력 받기</b>를 고르고 ‘주변에서 주 컴퓨터 찾기’로 선택합니다. 찾지 못하는 네트워크라면 연결 코드를 복사해 붙여 넣어도 됩니다."),
+        ("숫자 확인 후 허용", "두 화면에 같은 6자리 숫자가 보이면 수신 컴퓨터에서 확인하고 주 컴퓨터에서 허용합니다. 한 번 연결한 기기는 다음부터 목록에서 바로 고를 수 있습니다."),
+        ("화면 배치하고 넘어가기", "배치 그림에서 수신 기기를 원하는 쪽에 끌어 놓은 뒤, 그 방향 화면 끝으로 커서를 밀어 보세요."),
+    ],
+    keys=[
+        ("<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>", "어디에 있든 주 컴퓨터로 긴급 복귀합니다."),
+        ("<b>화면 확인</b>", "각 모니터에 번호를 3초 동안 띄워 어느 화면인지 알려 줍니다."),
+        ("<b>트레이로 최소화</b>", "창을 닫지 않고 공유를 유지한 채 숨깁니다."),
+    ],
+    plat_h="지원 환경", plat_sub="검증한 범위를 그대로 공개합니다.",
+    plat_head=("환경", "역할", "상태"),
+    platforms=[
+        ("Windows 10 1809 이상 (64비트)", "주 · 수신", "ok", "지원", "Windows 11에서 기동·자동 검사 완료"),
+        ("macOS 12 이상 (Apple Silicon)", "주 · 수신", "ok", "지원", "Developer ID 서명 · Apple 공증 완료. Intel Mac은 소스로 실행"),
+        ("Linux (X11)", "주 · 수신", "wip", "미리보기", "격리 환경에서 캡처·입력·긴급 복귀 확인, 소스로 실행"),
+        ("Linux (Wayland)", "–", "no", "미지원", "감지되면 시작을 막습니다"),
+        ("Android", "수신 · 파일 주고받기", "ok", "지원", "OneMouse Android 앱(APK) 설치 필요"),
+    ],
+    plat_note="Windows 로그인·잠금·UAC 화면과 관리자 권한 앱은 조작할 수 없습니다. Mac은 시스템 설정의 ‘손쉬운 사용’과 ‘입력 모니터링’ 권한이 필요합니다.",
+    dl_h="지금 받아 보세요",
+    dl_sub="설치 프로그램 없이 압축만 풀면 바로 실행됩니다. Python 등 따로 설치할 것이 없습니다.",
+    dl_win="Windows (ZIP)", dl_mac="macOS · Apple Silicon (ZIP)", dl_android="Android (APK) · 곧 제공",
+    dl_notes=[
+        "<b>Windows:</b> 압축을 풀고 폴더 전체를 유지한 채 <b>OneMouse.exe</b>를 실행하세요. 코드 서명이 되어 있지 않아 SmartScreen 경고가 나오면 ‘추가 정보 → 실행’을 누르세요.",
+        "<b>Mac:</b> 압축을 풀고 <b>OneMouse.app</b>을 응용 프로그램 폴더로 옮겨 실행하세요. 처음 실행한 뒤 ‘손쉬운 사용’과 ‘입력 모니터링’을 허용해야 합니다.",
+        "<b>Android:</b> APK를 받아 설치한 뒤 주 컴퓨터에 수신 기기로 연결하면 PC 마우스·키보드로 조작하고 파일을 주고받을 수 있습니다.",
+    ],
+    all_versions="모든 버전과 SHA-256 보기",
+    footer="같은 네트워크 안의 기기끼리 직접 연결합니다.",
+)
+
+EN = dict(
+    lang="en", path="/en/", other_path="/", other_label="한국어",
+    title="OneMouse: One mouse for all your computers",
+    desc="Control Windows, Mac and Linux computers and Android devices on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device.",
+    og_desc="One mouse and keyboard across Windows, Mac, Linux and Android.",
+    nav=("Features", "How it works", "Platforms", "Download"),
+    badge="Windows · macOS · Linux · Android · Local network only",
+    h1='One mouse.<br><em>Every computer</em> on your desk.',
+    lead="Control several computers on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the computer next to it.",
+    win_btn="Download for Windows", mac_btn="Download for Mac", how_btn="How it works",
+    hero_note="Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android APK coming soon",
+    demo_aria="A cursor moving across three computer screens in turn",
+    demo_labels=("Windows · Main", "macOS · (1, 0)", "Linux · (2, 0)"),
+    feat_h="All your computers, working as one",
+    feat_sub="No KVM switch and no account. All you need is the same Wi-Fi or wired LAN.",
+    features=[
+        ("edge", "Cross screen edges", "Push the cursor to the edge of the screen and your mouse and keyboard move to the neighbouring computer you placed there."),
+        ("layout", "Drag-and-drop layout", "Drag devices around the desk layout map and the change applies instantly. Chain several computers horizontally or vertically."),
+        ("copy", "Copy here, paste there", "Copy a file with <kbd>Ctrl</kbd>+<kbd>C</kbd>, move the cursor over and press <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste it on the other computer (up to 100 MB in total)."),
+        ("folder", "Send large files and folders", "Drop files on the window or on the strip at the screen edge to send them. A progress bar shows speed and time left, and you can cancel at any time."),
+        ("lock", "Only devices you approve", "Pair with a single-use connection code or a 6-digit confirmation, then approve on the main computer. Reconnect credentials live in the OS credential store."),
+        ("kbd", "Use a Mac from a Windows keyboard", "Left Ctrl and Alt become Command, and the Korean/English key switches the Mac's input source. Keep using the shortcuts you know."),
+    ],
+    how_h="Connect two computers in a minute",
+    how_sub="Put both computers on the same network and run OneMouse on each.",
+    steps=[
+        ("Start sharing on the main computer", "On the computer with the mouse and keyboard, enter a name and choose <b>Main computer · Send input → Start sharing</b>."),
+        ("Find it from the receiver", "Choose <b>Receiver · Receive input</b> and pick the main computer under ‘Find nearby main computers’. If discovery doesn't work on your network, copy and paste a connection code instead."),
+        ("Confirm the code and approve", "When both screens show the same 6-digit number, confirm on the receiver and approve on the main computer. Paired devices reconnect straight from the list next time."),
+        ("Arrange screens and move across", "Drag the receiver to the side you want on the layout map, then push the cursor off that edge of the screen."),
+    ],
+    keys=[
+        ("<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>", "Jump back to the main computer from anywhere."),
+        ("<b>Identify screens</b>", "Shows a number on every monitor for 3 seconds so you can tell them apart."),
+        ("<b>Minimize to tray</b>", "Hide the window while sharing keeps running."),
+    ],
+    plat_h="Platforms", plat_sub="Exactly what we have verified, nothing more.",
+    plat_head=("Platform", "Role", "Status"),
+    platforms=[
+        ("Windows 10 1809 or later (64-bit)", "Main · Receiver", "ok", "Supported", "Launch and automated checks done on Windows 11"),
+        ("macOS 12 or later (Apple Silicon)", "Main · Receiver", "ok", "Supported", "Developer ID signed and notarized by Apple. Intel Macs: run from source"),
+        ("Linux (X11)", "Main · Receiver", "wip", "Preview", "Capture, injection and emergency return checked in an isolated session; run from source"),
+        ("Linux (Wayland)", "–", "no", "Not supported", "Startup is blocked when detected"),
+        ("Android", "Receiver · File transfer", "ok", "Supported", "Requires the OneMouse Android app (APK)"),
+    ],
+    plat_note="Windows sign-in, lock and UAC screens and apps running as administrator cannot be controlled. On a Mac, allow Accessibility and Input Monitoring in System Settings.",
+    dl_h="Get OneMouse",
+    dl_sub="No installer. Unzip and run. Nothing else to install, not even Python.",
+    dl_win="Windows (ZIP)", dl_mac="macOS · Apple Silicon (ZIP)", dl_android="Android (APK) · Coming soon",
+    dl_notes=[
+        "<b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’.",
+        "<b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.",
+        "<b>Android:</b> Install the APK and connect it to the main computer as a receiver to control it with your PC's mouse and keyboard and exchange files.",
+    ],
+    all_versions="All versions and SHA-256 checksums",
+    footer="Devices connect directly to each other on your local network.",
+)
+
+
+def page(t):
+    feats = "\n".join(
+        f'''        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[i]}</svg></div>
+          <h3>{h}</h3>
+          <p>{p}</p>
+        </div>''' for i, h, p in t["features"])
+    steps = "\n".join(f'        <li><div><b>{h}</b><span>{p}</span></div></li>' for h, p in t["steps"])
+    keys = "\n".join(f'        <div>{k}<br><span>{v}</span></div>' for k, v in t["keys"])
+    rows = "\n".join(f'            <tr><td>{a}</td><td>{b}</td><td><span class="{c}">{d}</span> · {e}</td></tr>' for a, b, c, d, e in t["platforms"])
+    notes = "\n".join(f'        <p class="note">{n}</p>' for n in t["dl_notes"])
+    labels = t["demo_labels"]
+    screens = "\n".join(f'''        <g>
+          <rect class="screen" x="{x}" y="20" width="260" height="170" rx="12"/>
+          <rect class="screen-in" x="{x+14}" y="34" width="232" height="142" rx="6"/>
+          <rect class="stand" x="{x+110}" y="192" width="40" height="22"/><rect class="stand" x="{x+85}" y="212" width="90" height="6" rx="3"/>
+          <text class="label" x="{x+130}" y="248">{labels[n]}</text>
+        </g>''' for n, x in enumerate((20, 320, 620)))
+    n = t["nav"]
+    return f'''<!doctype html>
+<html lang="{t["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t["title"]}</title>
+<meta name="description" content="{t["desc"]}">
+<link rel="canonical" href="https://onemouse.dev{t["path"]}">
+<link rel="alternate" hreflang="ko" href="https://onemouse.dev/">
+<link rel="alternate" hreflang="en" href="https://onemouse.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://onemouse.dev/en/">
+<meta property="og:title" content="OneMouse">
+<meta property="og:description" content="{t["og_desc"]}">
+<meta property="og:url" content="https://onemouse.dev{t["path"]}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://onemouse.dev/icon.png">
+<meta name="theme-color" content="#d9361b">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<script>
+  // First visit only: send non-Korean browsers on "/" to English. An explicit language choice is remembered.
+  (function () {{
+    try {{
+      var saved = localStorage.getItem("om-lang");
+      var here = "{t["lang"]}";
+      if (saved && saved !== here) {{ location.replace(saved === "en" ? "/en/" : "/"); return; }}
+      if (!saved && here === "ko" && !/^ko\\b/i.test(navigator.language || "")) location.replace("/en/");
+    }} catch (e) {{}}
+  }})();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="{t["path"]}"><img src="/icon.png" width="30" height="30" alt="" style="border-radius:7px">OneMouse</a>
+    <nav>
+      <a href="#features">{n[0]}</a>
+      <a href="#how">{n[1]}</a>
+      <a href="#platforms">{n[2]}</a>
+      <a href="#download">{n[3]}</a>
+      <a class="lang" href="{t["other_path"]}" hreflang="{"en" if t["lang"] == "ko" else "ko"}" onclick="try{{localStorage.setItem('om-lang','{"en" if t["lang"] == "ko" else "ko"}')}}catch(e){{}}">{t["other_label"]}</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="badge">{t["badge"]}</span>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{t["lead"]}</p>
+    <div class="cta">
+      <a class="btn primary" id="dl-win" href="{WIN}">{DL} {t["win_btn"]}</a>
+      <a class="btn" id="dl-mac" href="{MAC}">{DL} {t["mac_btn"]}</a>
+      <a class="btn" href="#how">{t["how_btn"]}</a>
+    </div>
+    <p class="note">{t["hero_note"]}</p>
+
+    <div class="demo" aria-label="{t["demo_aria"]}">
+      <svg viewBox="0 0 900 260" role="img">
+{screens}
+        <path class="cursor" d="M0 0 L0 22 L6 16 L10 26 L14 24 L10 14 L18 14 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2>{t["feat_h"]}</h2>
+      <p class="sub">{t["feat_sub"]}</p>
+      <div class="grid">
+{feats}
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>{t["how_h"]}</h2>
+      <p class="sub">{t["how_sub"]}</p>
+      <ol class="steps">
+{steps}
+      </ol>
+      <div class="keys">
+{keys}
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms" class="alt">
+    <div class="wrap">
+      <h2>{t["plat_h"]}</h2>
+      <p class="sub">{t["plat_sub"]}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{t["plat_head"][0]}</th><th>{t["plat_head"][1]}</th><th>{t["plat_head"][2]}</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="text-align:left">{t["plat_note"]}</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap" style="text-align:center">
+      <h2>{t["dl_h"]}</h2>
+      <p class="sub">{t["dl_sub"]}</p>
+      <div class="cta">
+        <a class="btn primary" href="{WIN}">{DL} {t["dl_win"]}</a>
+        <a class="btn primary" href="{MAC}">{DL} {t["dl_mac"]}</a>
+        <span class="btn disabled" aria-disabled="true">{t["dl_android"]}</span>
+      </div>
+      <div style="max-width:720px;margin:24px auto 0;text-align:left">
+{notes}
+        <p class="note"><a href="{REL}">{t["all_versions"]}</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 OneMouse</span>
+    <span>{t["footer"]}</span>
+  </div>
+</footer>
+
+<script>
+  // Highlight the download button for the visitor's OS.
+  if (/Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent)) {{
+    document.getElementById("dl-mac").classList.add("primary");
+    document.getElementById("dl-win").classList.remove("primary");
+  }}
+</script>
+</body>
+</html>
+'''
+
+
+root = Path(__file__).parent
+(root / "index.html").write_text(page(KO), encoding="utf-8")
+(root / "en").mkdir(exist_ok=True)
+(root / "en" / "index.html").write_text(page(EN), encoding="utf-8")
+print("built")

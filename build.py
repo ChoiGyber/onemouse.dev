@@ -27,11 +27,11 @@ KO = dict(
     nav=("기능", "사용법", "지원 환경", "다운로드"),
     badge="Windows · macOS · Linux · Android · 계정·서버 없는 로컬 연결",
     h1='마우스 하나로<br><em>모든 컴퓨터를</em> 넘나드세요',
-    lead="같은 네트워크에 있는 여러 컴퓨터를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 컴퓨터로 입력이 그대로 넘어갑니다.",
+    lead="같은 네트워크에 있는 여러 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 기기로 입력이 그대로 넘어갑니다.",
     win_btn="Windows용 다운로드", mac_btn="Mac용 다운로드", how_btn="사용법 보기",
     hero_note="Windows 0.1.2 (64비트) · macOS 0.1.0 (Apple Silicon) · Android 앱 0.1.0",
-    demo_aria="커서가 세 대의 컴퓨터 화면을 차례로 넘나드는 그림",
-    demo_labels=("Windows · 주 컴퓨터", "macOS · (1, 0)", "Linux · (2, 0)"),
+    demo_aria="커서가 컴퓨터 세 대와 Android 태블릿 화면을 차례로 넘나드는 그림",
+    demo_labels=("Windows · 주 컴퓨터", "macOS · (1, 0)", "Linux · (2, 0)", "Android · (3, 0)"),
     why_h="계정도 서버도 없습니다",
     why_sub="onemouse.dev의 OneMouse는 책상 위 기기끼리만 직접 연결합니다.",
     why=[
@@ -95,11 +95,11 @@ EN = dict(
     nav=("Features", "How it works", "Platforms", "Download"),
     badge="Windows · macOS · Linux · Android · No account, no server",
     h1='One mouse.<br><em>Every computer</em> on your desk.',
-    lead="Control several computers on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the computer next to it.",
+    lead="Control several computers and Android devices on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the device next to it.",
     win_btn="Download for Windows", mac_btn="Download for Mac", how_btn="How it works",
     hero_note="Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android app 0.1.0",
-    demo_aria="A cursor moving across three computer screens in turn",
-    demo_labels=("Windows · Main", "macOS · (1, 0)", "Linux · (2, 0)"),
+    demo_aria="A cursor moving across three computer screens and an Android tablet in turn",
+    demo_labels=("Windows · Main", "macOS · (1, 0)", "Linux · (2, 0)", "Android · (3, 0)"),
     why_h="No account. No server.",
     why_sub="OneMouse from onemouse.dev connects the devices on your desk directly to each other.",
     why=[
@@ -174,12 +174,19 @@ def page(t):
     rows = "\n".join(f'            <tr><td>{a}</td><td>{b}</td><td><span class="{c}">{d}</span> · {e}</td></tr>' for a, b, c, d, e in t["platforms"])
     notes = "\n".join(f'        <p class="note">{n}</p>' for n in t["dl_notes"])
     labels = t["demo_labels"]
-    screens = "\n".join(f'''        <g>
-          <rect class="screen" x="{x}" y="20" width="260" height="170" rx="12"/>
-          <rect class="screen-in" x="{x+14}" y="34" width="232" height="142" rx="6"/>
-          <rect class="stand" x="{x+110}" y="192" width="40" height="22"/><rect class="stand" x="{x+85}" y="212" width="90" height="6" rx="3"/>
-          <text class="label" x="{x+130}" y="248">{labels[n]}</text>
-        </g>''' for n, x in enumerate((20, 320, 620)))
+    monitors = [f"""        <g>
+          <rect class="screen" x="{x}" y="40" width="200" height="132" rx="10"/>
+          <rect class="screen-in" x="{x+11}" y="51" width="178" height="110" rx="5"/>
+          <rect class="stand" x="{x+84}" y="174" width="32" height="20"/><rect class="stand" x="{x+62}" y="192" width="76" height="6" rx="3"/>
+          <text class="label" x="{x+100}" y="232">{labels[n]}</text>
+        </g>""" for n, x in enumerate((20, 269, 518))]
+    tablet = f"""        <g>
+          <rect class="screen" x="767" y="24" width="112" height="164" rx="14"/>
+          <rect class="screen-in" x="776" y="38" width="94" height="136" rx="5"/>
+          <circle class="stand" cx="823" cy="31" r="2.5"/>
+          <text class="label" x="823" y="232">{labels[3]}</text>
+        </g>"""
+    screens = "\n".join(monitors + [tablet])
     n = t["nav"]
     return f'''<!doctype html>
 <html lang="{t["lang"]}">
@@ -203,7 +210,7 @@ def page(t):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 <script>
   // First visit only: send non-Korean browsers on "/" to English. An explicit language choice is remembered.
   (function () {{
@@ -244,7 +251,7 @@ def page(t):
     <p class="note">{t["hero_note"]}</p>
 
     <div class="demo" aria-label="{t["demo_aria"]}">
-      <svg viewBox="0 0 900 260" role="img">
+      <svg viewBox="0 0 900 250" role="img">
 {screens}
         <path class="cursor" d="M0 0 L0 22 L6 16 L10 26 L14 24 L10 14 L18 14 Z"/>
       </svg>

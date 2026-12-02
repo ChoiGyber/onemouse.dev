@@ -58,7 +58,7 @@
       <a class="btn" id="dl-mac" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Mac</a>
       <a class="btn" href="#how">How it works</a>
     </div>
-    <p class="note">Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android app 0.1.0 (test build)</p>
+    <p class="note">Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android app 0.1.0</p>
 
     <div class="demo" aria-label="A cursor moving across three computer screens in turn">
       <svg viewBox="0 0 900 260" role="img">
@@ -155,7 +155,7 @@
             <tr><td>Linux (X11)</td><td>Main · Receiver</td><td><span class="wip">Preview</span> · Capture, injection and emergency return checked in an isolated session; run from source</td></tr>
             <tr><td>Linux (Wayland)</td><td>–</td><td><span class="no">Not supported</span> · Startup is blocked when detected</td></tr>
             <tr><td>Android 8 or later</td><td>Receiver · File transfer</td><td><span class="ok">Supported</span> · Nothing is installed on the device. Connect with USB debugging, then switch to Wi-Fi if you like. The main computer needs adb</td></tr>
-            <tr><td>Android app (Android to Android)</td><td>Main</td><td><span class="wip">Test build</span> · Control another Android device from an Android device, no computer needed. Not yet verified on real devices</td></tr>
+            <tr><td>Android app (Android to Android)</td><td>Main</td><td><span class="ok">Supported</span> · Control another Android device from an Android device, no computer needed. Automated checks and build done; not yet verified on real devices</td></tr>
           </tbody>
         </table>
       </div>
@@ -170,13 +170,13 @@
       <div class="cta">
         <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-windows-x64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Windows (ZIP)</a>
         <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> macOS · Apple Silicon (ZIP)</a>
-        <a class="btn" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-android.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Android app (APK · test build)</a>
+        <a class="btn" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-android.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Android app (APK)</a>
       </div>
       <div style="max-width:720px;margin:24px auto 0;text-align:left">
         <p class="note"><b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’.</p>
         <p class="note"><b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.</p>
         <p class="note"><b>Controlling an Android device from a computer:</b> Nothing is installed on the device. Plug a device with USB debugging on (Android 8 or later) into the main computer and press <b>Connect Android</b>. The main computer needs adb (Android Platform-Tools). After the first connection you can switch to wireless on the same Wi-Fi.</p>
-        <p class="note"><b>Android app (APK · test build):</b> A separate app that controls another Android device with a mouse and keyboard plugged into an Android device, no computer needed. Nothing is installed on the device being controlled. This is a debug-signed test build that has not been verified on real devices yet; when a release-signed version ships you will need to uninstall it and install again.</p>
+        <p class="note"><b>Android app (APK):</b> A separate app that controls another Android device with a mouse and keyboard plugged into an Android device, no computer needed. Nothing is installed on the device being controlled. The current build is debug-signed, so when a release-signed version ships you will need to uninstall it and install again.</p>
         <p class="note"><a href="https://github.com/ChoiGyber/onemouse.dev/releases">All versions and SHA-256 checksums</a></p>
       </div>
     </div>

@@ -4,6 +4,7 @@ from pathlib import Path
 REL = "https://github.com/ChoiGyber/onemouse.dev/releases"
 WIN = f"{REL}/latest/download/OneMouse-windows-x64.zip"
 MAC = f"{REL}/latest/download/OneMouse-macos-arm64.zip"
+APK = f"{REL}/latest/download/OneMouse-android.apk"
 DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>'
 
 ICONS = {
@@ -25,7 +26,7 @@ KO = dict(
     h1='마우스 하나로<br><em>모든 컴퓨터를</em> 넘나드세요',
     lead="같은 네트워크에 있는 여러 컴퓨터를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 컴퓨터로 입력이 그대로 넘어갑니다.",
     win_btn="Windows용 다운로드", mac_btn="Mac용 다운로드", how_btn="사용법 보기",
-    hero_note="Windows 0.1.2 (64비트) · macOS 0.1.0 (Apple Silicon) · Android APK 곧 제공",
+    hero_note="Windows 0.1.2 (64비트) · macOS 0.1.0 (Apple Silicon) · Android 앱 0.1.0 (시험판)",
     demo_aria="커서가 세 대의 컴퓨터 화면을 차례로 넘나드는 그림",
     demo_labels=("Windows · 주 컴퓨터", "macOS · (1, 0)", "Linux · (2, 0)"),
     feat_h="책상 위 컴퓨터를 한 대처럼",
@@ -58,16 +59,18 @@ KO = dict(
         ("macOS 12 이상 (Apple Silicon)", "주 · 수신", "ok", "지원", "Developer ID 서명 · Apple 공증 완료. Intel Mac은 소스로 실행"),
         ("Linux (X11)", "주 · 수신", "wip", "미리보기", "격리 환경에서 캡처·입력·긴급 복귀 확인, 소스로 실행"),
         ("Linux (Wayland)", "–", "no", "미지원", "감지되면 시작을 막습니다"),
-        ("Android", "수신 · 파일 주고받기", "ok", "지원", "OneMouse Android 앱(APK) 설치 필요"),
+        ("Android 8 이상", "수신 · 파일 주고받기", "ok", "지원", "기기에 앱 설치 없음. USB 디버깅으로 연결하고 이후 Wi-Fi로 전환 가능. 주 컴퓨터에 adb 필요"),
+        ("Android 앱 (Android 기기끼리)", "주", "wip", "시험판", "컴퓨터 없이 Android 기기에서 다른 Android 기기를 조작. 실제 기기 검증 전"),
     ],
     plat_note="Windows 로그인·잠금·UAC 화면과 관리자 권한 앱은 조작할 수 없습니다. Mac은 시스템 설정의 ‘손쉬운 사용’과 ‘입력 모니터링’ 권한이 필요합니다.",
     dl_h="지금 받아 보세요",
     dl_sub="설치 프로그램 없이 압축만 풀면 바로 실행됩니다. Python 등 따로 설치할 것이 없습니다.",
-    dl_win="Windows (ZIP)", dl_mac="macOS · Apple Silicon (ZIP)", dl_android="Android (APK) · 곧 제공",
+    dl_win="Windows (ZIP)", dl_mac="macOS · Apple Silicon (ZIP)", dl_android="Android 앱 (APK · 시험판)",
     dl_notes=[
         "<b>Windows:</b> 압축을 풀고 폴더 전체를 유지한 채 <b>OneMouse.exe</b>를 실행하세요. 코드 서명이 되어 있지 않아 SmartScreen 경고가 나오면 ‘추가 정보 → 실행’을 누르세요.",
         "<b>Mac:</b> 압축을 풀고 <b>OneMouse.app</b>을 응용 프로그램 폴더로 옮겨 실행하세요. 처음 실행한 뒤 ‘손쉬운 사용’과 ‘입력 모니터링’을 허용해야 합니다.",
-        "<b>Android:</b> APK를 받아 설치한 뒤 주 컴퓨터에 수신 기기로 연결하면 PC 마우스·키보드로 조작하고 파일을 주고받을 수 있습니다.",
+        "<b>Android 기기를 컴퓨터에서 조작:</b> 기기에 앱을 설치하지 않습니다. USB 디버깅을 켠 기기(Android 8 이상)를 주 컴퓨터에 케이블로 연결하고 <b>Android 기기 연결</b>을 누르세요. 주 컴퓨터에 adb(Android Platform-Tools)가 있어야 하며, 한 번 연결한 뒤에는 같은 Wi-Fi에서 무선으로 바꿀 수 있습니다.",
+        "<b>Android 앱(APK · 시험판):</b> 컴퓨터 없이, Android 기기에 연결한 마우스·키보드로 다른 Android 기기를 조작하는 별도 앱입니다. 조작받는 기기에는 설치하지 않습니다. 디버그 서명 시험판이고 실제 기기 검증 전이며, 정식 서명 버전이 나오면 삭제 후 다시 설치해야 합니다.",
     ],
     all_versions="모든 버전과 SHA-256 보기",
     footer="같은 네트워크 안의 기기끼리 직접 연결합니다.",
@@ -83,7 +86,7 @@ EN = dict(
     h1='One mouse.<br><em>Every computer</em> on your desk.',
     lead="Control several computers on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the computer next to it.",
     win_btn="Download for Windows", mac_btn="Download for Mac", how_btn="How it works",
-    hero_note="Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android APK coming soon",
+    hero_note="Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android app 0.1.0 (test build)",
     demo_aria="A cursor moving across three computer screens in turn",
     demo_labels=("Windows · Main", "macOS · (1, 0)", "Linux · (2, 0)"),
     feat_h="All your computers, working as one",
@@ -116,16 +119,18 @@ EN = dict(
         ("macOS 12 or later (Apple Silicon)", "Main · Receiver", "ok", "Supported", "Developer ID signed and notarized by Apple. Intel Macs: run from source"),
         ("Linux (X11)", "Main · Receiver", "wip", "Preview", "Capture, injection and emergency return checked in an isolated session; run from source"),
         ("Linux (Wayland)", "–", "no", "Not supported", "Startup is blocked when detected"),
-        ("Android", "Receiver · File transfer", "ok", "Supported", "Requires the OneMouse Android app (APK)"),
+        ("Android 8 or later", "Receiver · File transfer", "ok", "Supported", "Nothing is installed on the device. Connect with USB debugging, then switch to Wi-Fi if you like. The main computer needs adb"),
+        ("Android app (Android to Android)", "Main", "wip", "Test build", "Control another Android device from an Android device, no computer needed. Not yet verified on real devices"),
     ],
     plat_note="Windows sign-in, lock and UAC screens and apps running as administrator cannot be controlled. On a Mac, allow Accessibility and Input Monitoring in System Settings.",
     dl_h="Get OneMouse",
     dl_sub="No installer. Unzip and run. Nothing else to install, not even Python.",
-    dl_win="Windows (ZIP)", dl_mac="macOS · Apple Silicon (ZIP)", dl_android="Android (APK) · Coming soon",
+    dl_win="Windows (ZIP)", dl_mac="macOS · Apple Silicon (ZIP)", dl_android="Android app (APK · test build)",
     dl_notes=[
         "<b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’.",
         "<b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.",
-        "<b>Android:</b> Install the APK and connect it to the main computer as a receiver to control it with your PC's mouse and keyboard and exchange files.",
+        "<b>Controlling an Android device from a computer:</b> Nothing is installed on the device. Plug a device with USB debugging on (Android 8 or later) into the main computer and press <b>Connect Android</b>. The main computer needs adb (Android Platform-Tools). After the first connection you can switch to wireless on the same Wi-Fi.",
+        "<b>Android app (APK · test build):</b> A separate app that controls another Android device with a mouse and keyboard plugged into an Android device, no computer needed. Nothing is installed on the device being controlled. This is a debug-signed test build that has not been verified on real devices yet; when a release-signed version ships you will need to uninstall it and install again.",
     ],
     all_versions="All versions and SHA-256 checksums",
     footer="Devices connect directly to each other on your local network.",
@@ -267,7 +272,7 @@ def page(t):
       <div class="cta">
         <a class="btn primary" href="{WIN}">{DL} {t["dl_win"]}</a>
         <a class="btn primary" href="{MAC}">{DL} {t["dl_mac"]}</a>
-        <span class="btn disabled" aria-disabled="true">{t["dl_android"]}</span>
+        <a class="btn" href="{APK}">{DL} {t["dl_android"]}</a>
       </div>
       <div style="max-width:720px;margin:24px auto 0;text-align:left">
 {notes}

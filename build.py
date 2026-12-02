@@ -14,21 +14,32 @@ ICONS = {
     "folder": '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/>',
     "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     "kbd": '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    "noacct": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M3 3l18 18"/>',
+    "direct": '<rect x="2" y="7" width="7" height="10" rx="1.5"/><rect x="15" y="7" width="7" height="10" rx="1.5"/><path d="M9 12h6M11.5 9.5 9 12l2.5 2.5M12.5 9.5 15 12l-2.5 2.5"/>',
+    "devices": '<rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/>',
 }
 
 KO = dict(
     lang="ko", path="/", other_path="/en/", other_label="English",
     title="OneMouse: 마우스 하나로 여러 컴퓨터를",
-    desc="같은 네트워크의 Windows·Mac·Linux 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작하는 앱. 화면 끝으로 커서를 밀면 옆 기기로 넘어갑니다.",
-    og_desc="마우스와 키보드 하나로 Windows·Mac·Linux·Android를 넘나드세요.",
+    desc="같은 네트워크의 Windows·Mac·Linux 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작하는 앱. 화면 끝으로 커서를 밀면 옆 기기로 넘어갑니다. 회원가입과 중계 서버 없이 기기끼리 직접 연결합니다.",
+    og_desc="마우스와 키보드 하나로 Windows·Mac·Linux·Android를 넘나드세요. 계정도 서버도 없습니다.",
     nav=("기능", "사용법", "지원 환경", "다운로드"),
-    badge="Windows · macOS · Linux · Android · 로컬 네트워크 전용",
+    badge="Windows · macOS · Linux · Android · 계정·서버 없는 로컬 연결",
     h1='마우스 하나로<br><em>모든 컴퓨터를</em> 넘나드세요',
     lead="같은 네트워크에 있는 여러 컴퓨터를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 컴퓨터로 입력이 그대로 넘어갑니다.",
     win_btn="Windows용 다운로드", mac_btn="Mac용 다운로드", how_btn="사용법 보기",
     hero_note="Windows 0.1.2 (64비트) · macOS 0.1.0 (Apple Silicon) · Android 앱 0.1.0",
     demo_aria="커서가 세 대의 컴퓨터 화면을 차례로 넘나드는 그림",
     demo_labels=("Windows · 주 컴퓨터", "macOS · (1, 0)", "Linux · (2, 0)"),
+    why_h="계정도 서버도 없습니다",
+    why_sub="onemouse.dev의 OneMouse는 책상 위 기기끼리만 직접 연결합니다.",
+    why=[
+        ("noacct", "계정이 없습니다", "회원가입도 로그인도 없습니다. 이메일이나 Google 계정을 연결하지 않고, 받아서 바로 씁니다."),
+        ("direct", "서버를 거치지 않습니다", "마우스·키보드 입력과 클립보드, 파일이 같은 네트워크의 기기 사이를 직접 오갑니다. 중계 서버가 없어 인터넷 없이도 쓸 수 있고, 대신 다른 네트워크에 있는 기기와는 연결하지 않습니다."),
+        ("devices", "Linux와 Android까지", "Windows·Mac에 더해 Linux(X11)도 주·수신으로 씁니다. Android는 기기에 앱을 설치하지 않고 조작하며, 컴퓨터 없이 Android 기기끼리 쓰는 앱도 있습니다."),
+    ],
+    why_note="onemouse.net과 Microsoft Store의 ‘OneMouse’는 이름만 같은, 관계없는 다른 프로그램입니다. 이 프로그램은 onemouse.dev에서만 배포합니다.",
     feat_h="책상 위 컴퓨터를 한 대처럼",
     feat_sub="KVM 스위치나 별도 계정 없이, 같은 Wi-Fi나 유선 LAN만 있으면 됩니다.",
     features=[
@@ -79,16 +90,24 @@ KO = dict(
 EN = dict(
     lang="en", path="/en/", other_path="/", other_label="한국어",
     title="OneMouse: One mouse for all your computers",
-    desc="Control Windows, Mac and Linux computers and Android devices on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device.",
-    og_desc="One mouse and keyboard across Windows, Mac, Linux and Android.",
+    desc="Control Windows, Mac and Linux computers and Android devices on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device. No account and no relay server: devices connect directly.",
+    og_desc="One mouse and keyboard across Windows, Mac, Linux and Android. No account, no server.",
     nav=("Features", "How it works", "Platforms", "Download"),
-    badge="Windows · macOS · Linux · Android · Local network only",
+    badge="Windows · macOS · Linux · Android · No account, no server",
     h1='One mouse.<br><em>Every computer</em> on your desk.',
     lead="Control several computers on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the computer next to it.",
     win_btn="Download for Windows", mac_btn="Download for Mac", how_btn="How it works",
     hero_note="Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android app 0.1.0",
     demo_aria="A cursor moving across three computer screens in turn",
     demo_labels=("Windows · Main", "macOS · (1, 0)", "Linux · (2, 0)"),
+    why_h="No account. No server.",
+    why_sub="OneMouse from onemouse.dev connects the devices on your desk directly to each other.",
+    why=[
+        ("noacct", "No account", "No sign-up and no sign-in. You never link an email or a Google account. Download it and start."),
+        ("direct", "Nothing goes through a server", "Mouse and keyboard input, clipboard and files travel directly between devices on the same network. There is no relay server, so it works without internet access. In return, it does not connect devices on different networks."),
+        ("devices", "Linux and Android too", "Besides Windows and Mac, Linux (X11) works as main or receiver. Android devices are controlled without installing anything on them, and there is an app for Android-to-Android use with no computer."),
+    ],
+    why_note="onemouse.net and the ‘OneMouse’ app in the Microsoft Store are unrelated programs that share the name. This one is distributed only at onemouse.dev.",
     feat_h="All your computers, working as one",
     feat_sub="No KVM switch and no account. All you need is the same Wi-Fi or wired LAN.",
     features=[
@@ -144,6 +163,12 @@ def page(t):
           <h3>{h}</h3>
           <p>{p}</p>
         </div>''' for i, h, p in t["features"])
+    why = "\n".join(
+        f'''        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[i]}</svg></div>
+          <h3>{h}</h3>
+          <p>{p}</p>
+        </div>''' for i, h, p in t["why"])
     steps = "\n".join(f'        <li><div><b>{h}</b><span>{p}</span></div></li>' for h, p in t["steps"])
     keys = "\n".join(f'        <div>{k}<br><span>{v}</span></div>' for k, v in t["keys"])
     rows = "\n".join(f'            <tr><td>{a}</td><td>{b}</td><td><span class="{c}">{d}</span> · {e}</td></tr>' for a, b, c, d, e in t["platforms"])
@@ -226,7 +251,18 @@ def page(t):
     </div>
   </div>
 
-  <section id="features" class="alt">
+  <section id="why" class="alt">
+    <div class="wrap">
+      <h2>{t["why_h"]}</h2>
+      <p class="sub">{t["why_sub"]}</p>
+      <div class="grid">
+{why}
+      </div>
+      <p class="note" style="text-align:left">{t["why_note"]}</p>
+    </div>
+  </section>
+
+  <section id="features">
     <div class="wrap">
       <h2>{t["feat_h"]}</h2>
       <p class="sub">{t["feat_sub"]}</p>
@@ -236,7 +272,7 @@ def page(t):
     </div>
   </section>
 
-  <section id="how">
+  <section id="how" class="alt">
     <div class="wrap">
       <h2>{t["how_h"]}</h2>
       <p class="sub">{t["how_sub"]}</p>
@@ -249,7 +285,7 @@ def page(t):
     </div>
   </section>
 
-  <section id="platforms" class="alt">
+  <section id="platforms">
     <div class="wrap">
       <h2>{t["plat_h"]}</h2>
       <p class="sub">{t["plat_sub"]}</p>
@@ -265,7 +301,7 @@ def page(t):
     </div>
   </section>
 
-  <section id="download">
+  <section id="download" class="alt">
     <div class="wrap" style="text-align:center">
       <h2>{t["dl_h"]}</h2>
       <p class="sub">{t["dl_sub"]}</p>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneMouse: 마우스 하나로 여러 컴퓨터를</title>
-<meta name="description" content="같은 네트워크의 Windows·Mac·Linux 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작하는 앱. 화면 끝으로 커서를 밀면 옆 기기로 넘어갑니다.">
+<meta name="description" content="같은 네트워크의 Windows·Mac·Linux 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작하는 앱. 화면 끝으로 커서를 밀면 옆 기기로 넘어갑니다. 회원가입과 중계 서버 없이 기기끼리 직접 연결합니다.">
 <link rel="canonical" href="https://onemouse.dev/">
 <link rel="alternate" hreflang="ko" href="https://onemouse.dev/">
 <link rel="alternate" hreflang="en" href="https://onemouse.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://onemouse.dev/en/">
 <meta property="og:title" content="OneMouse">
-<meta property="og:description" content="마우스와 키보드 하나로 Windows·Mac·Linux·Android를 넘나드세요.">
+<meta property="og:description" content="마우스와 키보드 하나로 Windows·Mac·Linux·Android를 넘나드세요. 계정도 서버도 없습니다.">
 <meta property="og:url" content="https://onemouse.dev/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://onemouse.dev/icon.png">
@@ -50,7 +50,7 @@
 
 <main>
   <div class="wrap hero">
-    <span class="badge">Windows · macOS · Linux · Android · 로컬 네트워크 전용</span>
+    <span class="badge">Windows · macOS · Linux · Android · 계정·서버 없는 로컬 연결</span>
     <h1>마우스 하나로<br><em>모든 컴퓨터를</em> 넘나드세요</h1>
     <p class="lead">같은 네트워크에 있는 여러 컴퓨터를 하나의 마우스와 키보드로 조작합니다. 커서를 화면 끝으로 밀면 옆에 놓인 컴퓨터로 입력이 그대로 넘어갑니다.</p>
     <div class="cta">
@@ -85,7 +85,32 @@
     </div>
   </div>
 
-  <section id="features" class="alt">
+  <section id="why" class="alt">
+    <div class="wrap">
+      <h2>계정도 서버도 없습니다</h2>
+      <p class="sub">onemouse.dev의 OneMouse는 책상 위 기기끼리만 직접 연결합니다.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M3 3l18 18"/></svg></div>
+          <h3>계정이 없습니다</h3>
+          <p>회원가입도 로그인도 없습니다. 이메일이나 Google 계정을 연결하지 않고, 받아서 바로 씁니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="7" height="10" rx="1.5"/><rect x="15" y="7" width="7" height="10" rx="1.5"/><path d="M9 12h6M11.5 9.5 9 12l2.5 2.5M12.5 9.5 15 12l-2.5 2.5"/></svg></div>
+          <h3>서버를 거치지 않습니다</h3>
+          <p>마우스·키보드 입력과 클립보드, 파일이 같은 네트워크의 기기 사이를 직접 오갑니다. 중계 서버가 없어 인터넷 없이도 쓸 수 있고, 대신 다른 네트워크에 있는 기기와는 연결하지 않습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg></div>
+          <h3>Linux와 Android까지</h3>
+          <p>Windows·Mac에 더해 Linux(X11)도 주·수신으로 씁니다. Android는 기기에 앱을 설치하지 않고 조작하며, 컴퓨터 없이 Android 기기끼리 쓰는 앱도 있습니다.</p>
+        </div>
+      </div>
+      <p class="note" style="text-align:left">onemouse.net과 Microsoft Store의 ‘OneMouse’는 이름만 같은, 관계없는 다른 프로그램입니다. 이 프로그램은 onemouse.dev에서만 배포합니다.</p>
+    </div>
+  </section>
+
+  <section id="features">
     <div class="wrap">
       <h2>책상 위 컴퓨터를 한 대처럼</h2>
       <p class="sub">KVM 스위치나 별도 계정 없이, 같은 Wi-Fi나 유선 LAN만 있으면 됩니다.</p>
@@ -124,7 +149,7 @@
     </div>
   </section>
 
-  <section id="how">
+  <section id="how" class="alt">
     <div class="wrap">
       <h2>두 대 연결, 1분이면 끝</h2>
       <p class="sub">두 컴퓨터를 같은 네트워크에 연결하고 양쪽에서 OneMouse를 실행하세요.</p>
@@ -142,7 +167,7 @@
     </div>
   </section>
 
-  <section id="platforms" class="alt">
+  <section id="platforms">
     <div class="wrap">
       <h2>지원 환경</h2>
       <p class="sub">검증한 범위를 그대로 공개합니다.</p>
@@ -163,7 +188,7 @@
     </div>
   </section>
 
-  <section id="download">
+  <section id="download" class="alt">
     <div class="wrap" style="text-align:center">
       <h2>지금 받아 보세요</h2>
       <p class="sub">설치 프로그램 없이 압축만 풀면 바로 실행됩니다. Python 등 따로 설치할 것이 없습니다.</p>

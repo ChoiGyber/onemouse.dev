@@ -21,6 +21,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/support.css">
+<script src="/support.js" defer></script>
 <script>
   // First visit only: send non-Korean browsers on "/" to English. An explicit language choice is remembered.
   (function () {
@@ -220,6 +222,26 @@
     <span>Devices connect directly to each other on your local network.</span>
   </div>
 </footer>
+
+<aside class="support" aria-label="OneMouse Support">
+  <button id="support-open" type="button" aria-expanded="false" aria-controls="support-panel" hidden>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Chat with us
+  </button>
+  <div id="support-panel" role="dialog" aria-labelledby="support-title" hidden>
+    <div class="support-heading">
+      <strong id="support-title">OneMouse Support</strong>
+      <button type="button" id="support-close" aria-label="Close">×</button>
+    </div>
+    <p class="support-hint">Leave a message and come back in this browser to see our reply.</p>
+    <div id="support-log" role="log" aria-label="OneMouse Support" tabindex="0"></div>
+    <p id="support-status" role="status"></p>
+    <form id="support-form">
+      <input id="support-input" type="text" maxlength="1000" autocomplete="off" aria-label="Your message" placeholder="Your message" required>
+      <button id="support-send" type="submit" disabled>Send</button>
+    </form>
+  </div>
+</aside>
 
 <script>
   // Highlight the download button for the visitor's OS.

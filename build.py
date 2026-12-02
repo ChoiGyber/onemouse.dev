@@ -21,6 +21,9 @@ ICONS = {
 
 KO = dict(
     lang="ko", path="/", other_path="/en/", other_label="English",
+    chat_open="1:1 문의", chat_title="OneMouse 고객 지원", chat_close="닫기",
+    chat_hint="궁금한 점을 남겨 주세요. 같은 브라우저에서 답변을 확인할 수 있습니다.",
+    chat_input="문의 내용", chat_send="보내기",
     title="OneMouse: 마우스 하나로 여러 컴퓨터를",
     desc="같은 네트워크의 Windows·Mac·Linux 컴퓨터와 Android 기기를 하나의 마우스와 키보드로 조작하는 앱. 화면 끝으로 커서를 밀면 옆 기기로 넘어갑니다. 회원가입과 중계 서버 없이 기기끼리 직접 연결합니다.",
     og_desc="마우스와 키보드 하나로 Windows·Mac·Linux·Android를 넘나드세요. 계정도 서버도 없습니다.",
@@ -89,6 +92,9 @@ KO = dict(
 
 EN = dict(
     lang="en", path="/en/", other_path="/", other_label="한국어",
+    chat_open="Chat with us", chat_title="OneMouse Support", chat_close="Close",
+    chat_hint="Leave a message and come back in this browser to see our reply.",
+    chat_input="Your message", chat_send="Send",
     title="OneMouse: One mouse for all your computers",
     desc="Control Windows, Mac and Linux computers and Android devices on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device. No account and no relay server: devices connect directly.",
     og_desc="One mouse and keyboard across Windows, Mac, Linux and Android. No account, no server.",
@@ -211,6 +217,8 @@ def page(t):
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/support.css">
+<script src="/support.js" defer></script>
 <script>
   // First visit only: send non-Korean browsers on "/" to English. An explicit language choice is remembered.
   (function () {{
@@ -331,6 +339,26 @@ def page(t):
     <span>{t["footer"]}</span>
   </div>
 </footer>
+
+<aside class="support" aria-label="{t["chat_title"]}">
+  <button id="support-open" type="button" aria-expanded="false" aria-controls="support-panel" hidden>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    {t["chat_open"]}
+  </button>
+  <div id="support-panel" role="dialog" aria-labelledby="support-title" hidden>
+    <div class="support-heading">
+      <strong id="support-title">{t["chat_title"]}</strong>
+      <button type="button" id="support-close" aria-label="{t["chat_close"]}">×</button>
+    </div>
+    <p class="support-hint">{t["chat_hint"]}</p>
+    <div id="support-log" role="log" aria-label="{t["chat_title"]}" tabindex="0"></div>
+    <p id="support-status" role="status"></p>
+    <form id="support-form">
+      <input id="support-input" type="text" maxlength="1000" autocomplete="off" aria-label="{t["chat_input"]}" placeholder="{t["chat_input"]}" required>
+      <button id="support-send" type="submit" disabled>{t["chat_send"]}</button>
+    </form>
+  </div>
+</aside>
 
 <script>
   // Highlight the download button for the visitor's OS.

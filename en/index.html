@@ -60,7 +60,7 @@
       <a class="btn" id="dl-mac" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Mac</a>
       <a class="btn" href="#how">How it works</a>
     </div>
-    <p class="note">Windows 0.1.2 (64-bit) · macOS 0.1.0 (Apple Silicon) · Android app 0.1.0</p>
+    <p class="note">Windows 0.1.3 (64-bit) · macOS 0.1.3 (Apple Silicon) · Android app 0.1.0</p>
 
     <div class="demo" aria-label="A cursor moving across three computer screens and an Android tablet in turn">
       <svg viewBox="0 0 900 250" role="img">
@@ -111,7 +111,7 @@
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg></div>
           <h3>Linux and Android too</h3>
-          <p>Besides Windows and Mac, Linux (X11) works as main or receiver. Android devices are controlled without installing anything on them, and there is an app for Android-to-Android use with no computer.</p>
+          <p>Besides Windows and Mac, Linux (X11) works as main or secondary. Android devices are controlled without installing anything on them, and there is an app for Android-to-Android use with no computer.</p>
         </div>
       </div>
       <p class="note" style="text-align:left">onemouse.net and the ‘OneMouse’ app in the Microsoft Store are unrelated programs that share the name. This one is distributed only at onemouse.dev.</p>
@@ -146,7 +146,7 @@
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
           <h3>Only devices you approve</h3>
-          <p>Pair with a single-use connection code or a 6-digit confirmation, then approve on the main computer. Reconnect credentials live in the OS credential store.</p>
+          <p>Pair with a single-use pairing code or a 6-digit confirmation, then approve on the main computer. Reconnect credentials live in the OS credential store.</p>
         </div>
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
@@ -162,10 +162,10 @@
       <h2>Connect two computers in a minute</h2>
       <p class="sub">Put both computers on the same network and run OneMouse on each.</p>
       <ol class="steps">
-        <li><div><b>Start sharing on the main computer</b><span>On the computer with the mouse and keyboard, enter a name and choose <b>Main computer · Send input → Start sharing</b>.</span></div></li>
-        <li><div><b>Find it from the receiver</b><span>Choose <b>Receiver · Receive input</b> and pick the main computer under ‘Find nearby main computers’. If discovery doesn't work on your network, copy and paste a connection code instead.</span></div></li>
-        <li><div><b>Confirm the code and approve</b><span>When both screens show the same 6-digit number, confirm on the receiver and approve on the main computer. Paired devices reconnect straight from the list next time.</span></div></li>
-        <li><div><b>Arrange screens and move across</b><span>Drag the receiver to the side you want on the layout map, then push the cursor off that edge of the screen.</span></div></li>
+        <li><div><b>Start sharing on the main computer</b><span>On the computer with the mouse and keyboard, choose <b>Main</b> at the top and press <b>Start sharing</b>. If Windows asks about the firewall, allow private networks.</span></div></li>
+        <li><div><b>Find it from the secondary</b><span>On the other computer choose <b>Secondary</b> and pick the main computer with <b>Find main computers nearby</b>. If discovery doesn't work on your network, paste a code made with <b>Create pairing code</b> on the main computer instead.</span></div></li>
+        <li><div><b>Confirm the code and approve</b><span>When both screens show the same 6-digit number, confirm on the secondary and press <b>Allow this device</b> on the main computer. Paired devices reconnect straight from the list next time.</span></div></li>
+        <li><div><b>Arrange screens and move across</b><span>A connected secondary is placed next to the main computer automatically. If that is not where it sits, drag it on the layout map, then push the cursor off that edge of the screen.</span></div></li>
       </ol>
       <div class="keys">
         <div><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd><br><span>Jump back to the main computer from anywhere.</span></div>
@@ -183,11 +183,11 @@
         <table>
           <thead><tr><th>Platform</th><th>Role</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Windows 10 1809 or later (64-bit)</td><td>Main · Receiver</td><td><span class="ok">Supported</span> · Launch and automated checks done on Windows 11</td></tr>
-            <tr><td>macOS 12 or later (Apple Silicon)</td><td>Main · Receiver</td><td><span class="ok">Supported</span> · Developer ID signed and notarized by Apple. Intel Macs: run from source</td></tr>
-            <tr><td>Linux (X11)</td><td>Main · Receiver</td><td><span class="wip">Preview</span> · Capture, injection and emergency return checked in an isolated session; run from source</td></tr>
+            <tr><td>Windows 10 1809 or later (64-bit)</td><td>Main · Secondary</td><td><span class="ok">Supported</span> · Launch and automated checks done on Windows 11</td></tr>
+            <tr><td>macOS 12 or later (Apple Silicon)</td><td>Main · Secondary</td><td><span class="ok">Supported</span> · Developer ID signed and notarized by Apple. Intel Macs: run from source</td></tr>
+            <tr><td>Linux (X11)</td><td>Main · Secondary</td><td><span class="wip">Preview</span> · Capture, injection and emergency return checked in an isolated session; run from source</td></tr>
             <tr><td>Linux (Wayland)</td><td>–</td><td><span class="no">Not supported</span> · Startup is blocked when detected</td></tr>
-            <tr><td>Android 8 or later</td><td>Receiver · File transfer</td><td><span class="ok">Supported</span> · Nothing is installed on the device. Connect with USB debugging, then switch to Wi-Fi if you like. The main computer needs adb</td></tr>
+            <tr><td>Android 8 or later</td><td>Secondary · File transfer</td><td><span class="ok">Supported</span> · Nothing is installed on the device. Connect with USB debugging, then switch to Wi-Fi if you like. The main computer needs adb</td></tr>
             <tr><td>Android app (Android to Android)</td><td>Main</td><td><span class="ok">Supported</span> · Control another Android device from an Android device, no computer needed. Automated checks and build done; not yet verified on real devices</td></tr>
           </tbody>
         </table>
@@ -206,7 +206,8 @@
         <a class="btn" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-android.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Android app (APK)</a>
       </div>
       <div style="max-width:720px;margin:24px auto 0;text-align:left">
-        <p class="note"><b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’.</p>
+        <p class="note"><b>What's new in 0.1.3:</b> the app tells you when a new version is out, input latency is lower, and slow mouse movement on a Windows secondary no longer feels sticky. <b>Settings → Sharing check</b> shows whether other computers can reach the main computer, and <b>Settings → Report a problem</b> lets you send diagnostics. A secondary whose registration was removed on the main computer shows <b>Forget this computer and pair again</b>. Versions 0.1.2 and earlier can't tell you about updates, so download this one yourself.</p>
+        <p class="note"><b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’. Firewall permission applies to each executable path, so if you unzipped to a different folder, allow private networks again the first time you share. If other computers can't find the main computer, open <b>Settings → Sharing check</b> on it.</p>
         <p class="note"><b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.</p>
         <p class="note"><b>Controlling an Android device from a computer:</b> Nothing is installed on the device. Plug a device with USB debugging on (Android 8 or later) into the main computer and press <b>Connect Android</b>. The main computer needs adb (Android Platform-Tools). After the first connection you can switch to wireless on the same Wi-Fi.</p>
         <p class="note"><b>Android app (APK):</b> A separate app that controls another Android device (the secondary) with a mouse and keyboard plugged into an Android device (the main, Android 8 or later), no computer needed. It is not on the Play Store: download the APK on the main device, open it and, the first time, allow installing unknown apps. Nothing is installed on the secondary. On the secondary (Android 11 or later) turn on <b>Settings → Developer options → Wireless debugging</b>, scan the QR code shown by <b>Add Secondary</b> in the app using ‘Pair device with QR code’, then press <b>Start control</b>. Use it only on a Wi-Fi network you trust.</p>

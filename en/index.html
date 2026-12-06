@@ -60,7 +60,7 @@
       <a class="btn" id="dl-mac" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Mac</a>
       <a class="btn" href="#how">How it works</a>
     </div>
-    <p class="note">Windows 0.1.3 (64-bit) · macOS 0.1.3 (Apple Silicon) · Android app 0.1.0</p>
+    <p class="note">Windows 0.1.4 (64-bit) · macOS 0.1.4 (Apple Silicon) · Android app 0.1.0</p>
 
     <div class="demo" aria-label="A cursor moving across three computer screens and an Android tablet in turn">
       <svg viewBox="0 0 900 250" role="img">
@@ -206,7 +206,7 @@
         <a class="btn" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-android.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Android app (APK)</a>
       </div>
       <div style="max-width:720px;margin:24px auto 0;text-align:left">
-        <p class="note"><b>What's new in 0.1.3:</b> the app tells you when a new version is out, input latency is lower, and slow mouse movement on a Windows secondary no longer feels sticky. <b>Settings → Sharing check</b> shows whether other computers can reach the main computer, and <b>Settings → Report a problem</b> lets you send diagnostics. A secondary whose registration was removed on the main computer shows <b>Forget this computer and pair again</b>. Versions 0.1.2 and earlier can't tell you about updates, so download this one yourself.</p>
+        <p class="note"><b>What's new in 0.1.4:</b> the secondary sends fewer pointer position reports to the main computer, so the pointer lags behind a fast mouse less often. Update both computers to 0.1.4 to get it; 0.1.4 still connects to 0.1.3. A window now tells you when a new version is out, and <b>Settings → Contact support</b> sends a question straight to us. A copied picture is turned into a temporary file only while sharing, and the Close button of Settings stays visible on small laptop screens. 0.1.3 tells you about this update; for 0.1.2 and earlier, download it yourself.</p>
         <p class="note"><b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’. Firewall permission applies to each executable path, so if you unzipped to a different folder, allow private networks again the first time you share. If other computers can't find the main computer, open <b>Settings → Sharing check</b> on it.</p>
         <p class="note"><b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.</p>
         <p class="note"><b>Controlling an Android device from a computer:</b> Nothing is installed on the device. Plug a device with USB debugging on (Android 8 or later) into the main computer and press <b>Connect Android</b>. The main computer needs adb (Android Platform-Tools). After the first connection you can switch to wireless on the same Wi-Fi.</p>

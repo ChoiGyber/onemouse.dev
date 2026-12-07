@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneMouse: One mouse for all your computers</title>
-<meta name="description" content="Control Windows, Mac and Linux computers and Android devices on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device. No account and no relay server: devices connect directly.">
+<meta name="description" content="Control Windows, Mac and Linux computers and devices running Android 11 or later on the same network with a single mouse and keyboard. Push the cursor off the edge of the screen and it moves to the next device. No account and no relay server: devices connect directly.">
 <link rel="canonical" href="https://onemouse.dev/en/">
 <link rel="alternate" hreflang="ko" href="https://onemouse.dev/">
 <link rel="alternate" hreflang="en" href="https://onemouse.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://onemouse.dev/en/">
 <meta property="og:title" content="OneMouse">
-<meta property="og:description" content="One mouse and keyboard across Windows, Mac, Linux and Android. No account, no server.">
+<meta property="og:description" content="One mouse and keyboard across Windows, Mac, Linux and Android 11 or later. No account, no server.">
 <meta property="og:url" content="https://onemouse.dev/en/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://onemouse.dev/icon.png">
@@ -52,15 +52,15 @@
 
 <main>
   <div class="wrap hero">
-    <span class="badge">Windows · macOS · Linux · Android · No account, no server</span>
+    <span class="badge">Windows · macOS · Linux · Android 11+ · No account, no server</span>
     <h1>One mouse.<br><em>Every computer</em> on your desk.</h1>
-    <p class="lead">Control several computers and Android devices on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the device next to it.</p>
+    <p class="lead">Control several computers and devices running Android 11 or later on the same network with a single mouse and keyboard. Push the cursor past the edge of the screen and your input moves straight to the device next to it.</p>
     <div class="cta">
       <a class="btn primary" id="dl-win" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-windows-x64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Windows</a>
       <a class="btn" id="dl-mac" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download for Mac</a>
       <a class="btn" href="#how">How it works</a>
     </div>
-    <p class="note">Windows 0.1.4 (64-bit) · macOS 0.1.4 (Apple Silicon) · Android app 0.1.0</p>
+    <p class="note">Desktop 0.1.5 · Windows 64-bit · Apple Silicon Mac</p>
 
     <div class="demo" aria-label="A cursor moving across three computer screens and an Android tablet in turn">
       <svg viewBox="0 0 900 250" role="img">
@@ -111,7 +111,7 @@
         <div class="card">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg></div>
           <h3>Linux and Android too</h3>
-          <p>Besides Windows and Mac, Linux (X11) works as main or secondary. Android devices are controlled without installing anything on them, and there is an app for Android-to-Android use with no computer.</p>
+          <p>A Linux (X11) computer can be the main or secondary computer. Use a computer’s mouse and keyboard to control a device running Android 11 or later without installing an app on the Android device.</p>
         </div>
       </div>
       <p class="note" style="text-align:left">onemouse.net and the ‘OneMouse’ app in the Microsoft Store are unrelated programs that share the name. This one is distributed only at onemouse.dev.</p>
@@ -159,11 +159,11 @@
 
   <section id="how" class="alt">
     <div class="wrap">
-      <h2>Connect two computers in a minute</h2>
+      <h2>Connect two computers</h2>
       <p class="sub">Put both computers on the same network and run OneMouse on each.</p>
       <ol class="steps">
         <li><div><b>Start sharing on the main computer</b><span>On the computer with the mouse and keyboard, choose <b>Main</b> at the top and press <b>Start sharing</b>. If Windows asks about the firewall, allow private networks.</span></div></li>
-        <li><div><b>Find it from the secondary</b><span>On the other computer choose <b>Secondary</b> and pick the main computer with <b>Find main computers nearby</b>. If discovery doesn't work on your network, paste a code made with <b>Create pairing code</b> on the main computer instead.</span></div></li>
+        <li><div><b>Find the main computer</b><span>On the secondary, click <b>Find main computers nearby</b>. If the list is empty, click <b>Create pairing code</b> on the main computer. Paste it under <b>Connect with a pairing code</b> on the secondary, then click <b>Request connection</b>.</span></div></li>
         <li><div><b>Confirm the code and approve</b><span>When both screens show the same 6-digit number, confirm on the secondary and press <b>Allow this device</b> on the main computer. Paired devices reconnect straight from the list next time.</span></div></li>
         <li><div><b>Arrange screens and move across</b><span>A connected secondary is placed next to the main computer automatically. If that is not where it sits, drag it on the layout map, then push the cursor off that edge of the screen.</span></div></li>
       </ol>
@@ -187,8 +187,8 @@
             <tr><td>macOS 12 or later (Apple Silicon)</td><td>Main · Secondary</td><td><span class="ok">Supported</span> · Developer ID signed and notarized by Apple. Intel Macs: run from source</td></tr>
             <tr><td>Linux (X11)</td><td>Main · Secondary</td><td><span class="wip">Preview</span> · Capture, injection and emergency return checked in an isolated session; run from source</td></tr>
             <tr><td>Linux (Wayland)</td><td>–</td><td><span class="no">Not supported</span> · Startup is blocked when detected</td></tr>
-            <tr><td>Android 8 or later</td><td>Secondary · File transfer</td><td><span class="ok">Supported</span> · Nothing is installed on the device. Connect with USB debugging, then switch to Wi-Fi if you like. The main computer needs adb</td></tr>
-            <tr><td>Android app (Android to Android)</td><td>Main</td><td><span class="ok">Supported</span> · Control another Android device from an Android device, no computer needed. Automated checks and build done; not yet verified on real devices</td></tr>
+            <tr><td>Android 11 or later (API 30+)</td><td>Secondary to a computer · File transfer</td><td><span class="wip">Device tests pending</span> · Requires adb on the main computer. USB, switching to encrypted Wi-Fi, and reconnection have passed automated tests</td></tr>
+            <tr><td>Android to Android (11 or later on both)</td><td>Main · Secondary</td><td><span class="wip">APK pending</span> · Standalone app for using an Android device as the main device. QR pairing and input still need testing on physical devices</td></tr>
           </tbody>
         </table>
       </div>
@@ -199,18 +199,17 @@
   <section id="download" class="alt">
     <div class="wrap" style="text-align:center">
       <h2>Get OneMouse</h2>
-      <p class="sub">No installer. Unzip and run. Nothing else to install, not even Python.</p>
+      <p class="sub">For Windows or Mac, extract the ZIP. You don’t need an APK to control an Android 11 or later device from your computer.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-windows-x64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Windows (ZIP)</a>
         <a class="btn primary" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-macos-arm64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> macOS · Apple Silicon (ZIP)</a>
-        <a class="btn" href="https://github.com/ChoiGyber/onemouse.dev/releases/latest/download/OneMouse-android.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Android app (APK)</a>
       </div>
       <div style="max-width:720px;margin:24px auto 0;text-align:left">
-        <p class="note"><b>What's new in 0.1.4:</b> the secondary sends fewer pointer position reports to the main computer, so the pointer lags behind a fast mouse less often. Update both computers to 0.1.4 to get it; 0.1.4 still connects to 0.1.3. A window now tells you when a new version is out, and <b>Settings → Contact support</b> sends a question straight to us. A copied picture is turned into a temporary file only while sharing, and the Close button of Settings stays visible on small laptop screens. 0.1.3 tells you about this update; for 0.1.2 and earlier, download it yourself.</p>
+        <p class="note"><b>What's new in 0.1.5</b> · If the secondary can't find the main computer during setup, OneMouse shows which button to press on each screen. The device list shows the current connection type and tells you which screen edge to cross once the secondary is ready for input.</p>
         <p class="note"><b>Windows:</b> Unzip, keep the whole folder together and run <b>OneMouse.exe</b>. The build isn't code-signed yet, so if SmartScreen appears choose ‘More info → Run anyway’. Firewall permission applies to each executable path, so if you unzipped to a different folder, allow private networks again the first time you share. If other computers can't find the main computer, open <b>Settings → Sharing check</b> on it.</p>
         <p class="note"><b>Mac:</b> Unzip, move <b>OneMouse.app</b> to Applications and open it. After the first launch, allow Accessibility and Input Monitoring.</p>
-        <p class="note"><b>Controlling an Android device from a computer:</b> Nothing is installed on the device. Plug a device with USB debugging on (Android 8 or later) into the main computer and press <b>Connect Android</b>. The main computer needs adb (Android Platform-Tools). After the first connection you can switch to wireless on the same Wi-Fi.</p>
-        <p class="note"><b>Android app (APK):</b> A separate app that controls another Android device (the secondary) with a mouse and keyboard plugged into an Android device (the main, Android 8 or later), no computer needed. It is not on the Play Store: download the APK on the main device, open it and, the first time, allow installing unknown apps. Nothing is installed on the secondary. On the secondary (Android 11 or later) turn on <b>Settings → Developer options → Wireless debugging</b>, scan the QR code shown by <b>Add Secondary</b> in the app using ‘Pair device with QR code’, then press <b>Start control</b>. Use it only on a Wi-Fi network you trust.</p>
+        <p class="note"><b>Control an Android 11 or later device from a computer</b> · Install Android Platform-Tools (adb) on the main computer. Enable USB debugging on the Android device, plug it in, approve debugging on the device, and click <b>Connect Android</b> on the computer. To use the same Wi-Fi network, click <b>Go wireless</b>. If you used an unencrypted wireless address with a previous version, reconnect by USB and set up wireless again. Support for Android 10 and earlier has ended for both USB and Wi-Fi.</p>
+        <p class="note"><b>Connect two Android devices</b> · The standalone 0.1.5 APK for using an Android device as your main device is being prepared for release. Both Android devices will need Android 11 or later.</p>
         <p class="note"><a href="https://github.com/ChoiGyber/onemouse.dev/releases">All versions and SHA-256 checksums</a></p>
       </div>
     </div>

@@ -1,9 +1,13 @@
 """Generate index.html (ko) and en/index.html from one template. Run: python build.py"""
 from pathlib import Path
 
-REL = "https://github.com/ChoiGyber/onemouse.dev/releases"
-WIN = f"{REL}/latest/download/OneMouse-windows-x64.zip"
-MAC = f"{REL}/latest/download/OneMouse-macos-arm64.zip"
+# Installers are served from this site itself (download/), not from GitHub release pages.
+WIN = "/download/OneMouse-windows-x64.zip"
+MAC = "/download/OneMouse-macos-arm64.zip"
+SHA = {
+    "Windows": "0d76e46f99edeb4126d7d5e2601bf67f682fb80a32ae99e3780c286ddab62fd3",
+    "Mac": "75ef13ef6e3b61e304563d6fb6c84eea54bfec42643cd1b6eafb03b66a28d3d9",
+}
 DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>'
 
 ICONS = {
@@ -86,7 +90,7 @@ KO = dict(
         "<b>컴퓨터에서 Android 11 이상 기기 조작</b> · 메인 컴퓨터에 Android Platform-Tools(adb)를 준비하세요. Android 기기에서 USB 디버깅을 켜고 케이블로 연결한 뒤, 기기 화면에서 디버깅을 허용하고 컴퓨터의 <b>Android 기기 연결</b>을 누르세요. 같은 Wi-Fi에서 쓰려면 <b>무선 전환</b>을 누릅니다. 이전 버전의 평문 무선 주소로 연결했던 기기도 USB로 다시 연결한 뒤 무선 전환을 설정하세요. Android 10 이하는 USB와 무선 모두 지원이 종료되었습니다.",
         "<b>Android 기기끼리 사용</b> · 마우스와 키보드를 연결한 Android 기기를 메인으로 쓰는 독립 앱의 0.1.6 APK는 배포 준비 중입니다. 메인과 서브 모두 Android 11 이상이 필요합니다.",
     ],
-    all_versions="모든 버전과 SHA-256 보기",
+    all_versions="내려받은 파일의 SHA-256",
     footer="같은 네트워크 안의 기기끼리 직접 연결합니다.",
 )
 
@@ -158,7 +162,7 @@ EN = dict(
         "<b>Control an Android 11 or later device from a computer</b> · Install Android Platform-Tools (adb) on the main computer. Enable USB debugging on the Android device, plug it in, approve debugging on the device, and click <b>Connect Android</b> on the computer. To use the same Wi-Fi network, click <b>Go wireless</b>. If you used an unencrypted wireless address with a previous version, reconnect by USB and set up wireless again. Support for Android 10 and earlier has ended for both USB and Wi-Fi.",
         "<b>Connect two Android devices</b> · The standalone 0.1.6 APK for using an Android device as your main device is being prepared for release. Both Android devices will need Android 11 or later.",
     ],
-    all_versions="All versions and SHA-256 checksums",
+    all_versions="SHA-256 of the downloads",
     footer="Devices connect directly to each other on your local network.",
 )
 
@@ -322,12 +326,12 @@ def page(t):
       <h2>{t["dl_h"]}</h2>
       <p class="sub">{t["dl_sub"]}</p>
       <div class="cta">
-        <a class="btn primary" href="{WIN}">{DL} {t["dl_win"]}</a>
-        <a class="btn primary" href="{MAC}">{DL} {t["dl_mac"]}</a>
+        <a class="btn primary" href="{WIN}" download>{DL} {t["dl_win"]}</a>
+        <a class="btn primary" href="{MAC}" download>{DL} {t["dl_mac"]}</a>
       </div>
       <div style="max-width:720px;margin:24px auto 0;text-align:left">
 {notes}
-        <p class="note"><a href="{REL}">{t["all_versions"]}</a></p>
+        <p class="note" style="word-break:break-all">{t["all_versions"]}<br>{"<br>".join(f"{k} · <code>{v}</code>" for k, v in SHA.items())}</p>
       </div>
     </div>
   </section>
